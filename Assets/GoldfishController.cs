@@ -1,5 +1,18 @@
 using UnityEngine;
 
+
+[System.Serializable]
+public class FishSkinData
+{
+    public string skinName;      // Give it a name like "Shark" or "Nano"
+    public Sprite sprite;        // The actual image
+    public float scale = 1.0f;   // Custom size for this fish
+    public float rotationZ = 0f; // Custom tilt (e.g., 90 if it faces up)
+    public bool flipX = false;   // Check this if the art faces the wrong way
+    public float shieldScale = 1.0f;    // So shield doesn't look weird
+    public float shieldRotationZ = 0f;  // Rotate the shield
+}
+
 public class GoldfishController : MonoBehaviour
 {
     [Header("Movement Settings")]
@@ -16,6 +29,46 @@ public class GoldfishController : MonoBehaviour
     public GameObject shieldVisual; // Shield Sprite
     public bool isShielded = false;
     private Coroutine shieldCoroutine;
+
+    [Header("Skins")]
+    public SpriteRenderer fishSpriteRenderer; // Main Skin
+    public FishSkinData[] skinList; // Different skins
+
+
+    void Awake()
+    {
+        // Make sure we have the renderer
+        if (fishSpriteRenderer == null)
+            fishSpriteRenderer = GetComponentInChildren<SpriteRenderer>();
+
+        int selectedSkin = PlayerPrefs.GetInt("SelectedSkin", 0);
+
+        if (skinList != null && selectedSkin < skinList.Length)
+        {
+            ApplySkin(skinList[selectedSkin]);
+        }
+    }
+
+    void ApplySkin(FishSkinData data)
+    {
+        // Apply the image
+        fishSpriteRenderer.sprite = data.sprite;
+
+        // Apply the custom transform (Scale and Flip)
+        fishSpriteRenderer.transform.localScale = new Vector3(data.scale, data.scale, 1);
+        fishSpriteRenderer.flipX = data.flipX;
+
+        // Apply the custom rotation
+        fishSpriteRenderer.transform.localRotation = Quaternion.Euler(0, 0, data.rotationZ);
+
+        // Fix shield size bug
+        if (shieldVisual != null)
+        {
+            shieldVisual.transform.localScale = new Vector3(data.shieldScale, data.shieldScale, 1);
+            // Set the new rotation!
+            shieldVisual.transform.localRotation = Quaternion.Euler(0, 0, data.shieldRotationZ);
+        }
+    }
 
     void Start()
     {

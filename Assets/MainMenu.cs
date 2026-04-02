@@ -1,8 +1,14 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class MainMenu : MonoBehaviour
 {
+
+    [Header("Skin Selector")]
+    public Image skinPreview; // An Image component in the UI to show the fish
+    public Sprite[] skinSprites; // The same list of sprites as the fish
+    private int currentSkinIndex = 0;
     public void PlayGame()
     {
         SceneManager.LoadSceneAsync(1);
@@ -32,6 +38,10 @@ public class MainMenu : MonoBehaviour
                 Destroy(gameplayMusic); // Kill the gameplay music so the menu music can play
             }
         }
+
+        // Load whatever skin they had last time
+        currentSkinIndex = PlayerPrefs.GetInt("SelectedSkin", 0);
+        UpdatePreview();
     }
 
 
@@ -48,5 +58,34 @@ public class MainMenu : MonoBehaviour
 
         // Optional: Reload the scene to update the UI buttons immediately
         UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
+    }
+
+    public void NextSkin()
+    {
+        currentSkinIndex++;
+        if (currentSkinIndex >= skinSprites.Length) currentSkinIndex = 0;
+        SaveSkin();
+    }
+
+    public void PreviousSkin()
+    {
+        currentSkinIndex--;
+        if (currentSkinIndex < 0) currentSkinIndex = skinSprites.Length - 1;
+        SaveSkin();
+    }
+
+    void SaveSkin()
+    {
+        PlayerPrefs.SetInt("SelectedSkin", currentSkinIndex);
+        PlayerPrefs.Save();
+        UpdatePreview();
+    }
+
+    void UpdatePreview()
+    {
+        if (skinPreview != null && skinSprites.Length > 0)
+        {
+            skinPreview.sprite = skinSprites[currentSkinIndex];
+        }
     }
 }
