@@ -751,10 +751,11 @@ MonoBehaviour:
   difficultyFactor: 0.01
   minLifeSpawnDelay: 10
   maxLifeSpawnDelay: 40
-  minShieldSpawnDelay: 1
-  maxShieldSpawnDelay: 2
+  minShieldSpawnDelay: 5
+  maxShieldSpawnDelay: 15
   minBubbleSpawnDelay: 1
   maxBubbleSpawnDelay: 3
+  checkRadius: 1
 --- !u!1 &1157214408
 GameObject:
   m_ObjectHideFlags: 0
@@ -1570,7 +1571,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6110417419766078592, guid: 1912f9b0d6ca5b54da8aee5d35986aee, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7728617351876561593, guid: 1912f9b0d6ca5b54da8aee5d35986aee, type: 3}
       propertyPath: m_LocalScale.x

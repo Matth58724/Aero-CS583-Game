@@ -24,6 +24,7 @@ public class BubbleSpawner : MonoBehaviour
     [Range(1f, 60f)] public float maxShieldSpawnDelay = 20f;   // Maximum spawn delay for shield
     [Range(1f, 60f)] public float minBubbleSpawnDelay = 1;   // Minimum spawn delay for bubble
     [Range(1f, 60f)] public float maxBubbleSpawnDelay = 3f;   // Maximum spawn delay for bubble
+    [Range(0.8f, 2f)] public float checkRadius = 0.8f;   // Radius to check before spawning
 
 
 
@@ -105,7 +106,7 @@ public class BubbleSpawner : MonoBehaviour
 
             // Check if ANY collider is already there
             // checkRadius should be slightly larger than bubble sprite
-            Collider2D hit = Physics2D.OverlapCircle(spawnPos, 0.8f);
+            Collider2D hit = Physics2D.OverlapCircle(spawnPos, checkRadius);
 
             if (hit == null)
             {
