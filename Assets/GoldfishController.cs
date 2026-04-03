@@ -24,6 +24,10 @@ public class GoldfishController : MonoBehaviour
     private float normalSwimForce; // To remember the original speed
     private Rigidbody2D rb;
     private bool canBoost = true;
+    // FPS issues:
+    private float rotationInput;
+    private bool isSwimming;
+
 
     [Header("Shield Settings")]
     public GameObject shieldVisual; // Shield Sprite
@@ -87,36 +91,52 @@ public class GoldfishController : MonoBehaviour
 
     void Update()
     {
-        HandleRotation();
-        HandleSwimming();
-        HandleBoost();
+        // Just store the "intent" here
+        rotationInput = -Input.GetAxis("Horizontal");
+        isSwimming = Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow);
+
+        HandleBoost(); // Keep Boost in Update because GetKeyDown works best there
     }
 
-    void HandleRotation()
+    // Apply the physics in FixedUpdate
+    void FixedUpdate()
     {
-        // 1. Get Input
-        float rotationInput = -Input.GetAxis("Horizontal");
-
-        // 2. Calculate the new angle
-        // We add to the current rotation rather than setting it
+        // Apply Rotation
         float rotationAmount = rotationInput * rotationSpeed * Time.fixedDeltaTime;
-
-        // 3. Apply via Rigidbody MoveRotation
-        // Changed from transform.Rotate because its much smoother
         rb.MoveRotation(rb.rotation + rotationAmount);
-    }
 
-    void HandleSwimming()
-    {
-        // W or Up Arrow
-        if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow))
+        // Apply Swimming
+        if (isSwimming)
         {
-            // We use transform.up because in 2D, the 'forward' 
-            // of a sprite is usually the Y-axis (top of the image)
             rb.AddForce(transform.up * swimForce);
         }
     }
 
+    /* Old. FPS bound 
+    void HandleRotation()
+        {
+            // 1. Get Input
+            float rotationInput = -Input.GetAxis("Horizontal");
+
+            // 2. Calculate the new angle
+            // We add to the current rotation rather than setting it
+            float rotationAmount = rotationInput * rotationSpeed * Time.fixedDeltaTime;
+
+            // 3. Apply via Rigidbody MoveRotation
+            // Changed from transform.Rotate because its much smoother
+            rb.MoveRotation(rb.rotation + rotationAmount);
+        }
+
+        void HandleSwimming()
+        {
+            // W or Up Arrow
+            if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow))
+            {
+                // Multiply by Time.deltaTime to make it frame-rate independent
+                rb.AddForce(transform.up * swimForce * Time.deltaTime);
+            }
+        }
+    */
     void HandleBoost()
     {
         if (Input.GetKeyDown(KeyCode.Space) && canBoost)

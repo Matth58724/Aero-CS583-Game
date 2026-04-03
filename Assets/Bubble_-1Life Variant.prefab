@@ -123,6 +123,14 @@ PrefabInstance:
       propertyPath: m_Radius
       value: 0.53
       objectReference: {fileID: 0}
+    - target: {fileID: 6123039225442213183, guid: ad5be97a88377c740b6c299f576d3277, type: 3}
+      propertyPath: m_GravityScale
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6123039225442213183, guid: ad5be97a88377c740b6c299f576d3277, type: 3}
+      propertyPath: m_LinearDamping
+      value: 0.025
+      objectReference: {fileID: 0}
     - target: {fileID: 8363421298802287691, guid: ad5be97a88377c740b6c299f576d3277, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.08501

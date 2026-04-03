@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using TMPro;
+
 
 public class MainMenu : MonoBehaviour
 {
@@ -9,6 +11,10 @@ public class MainMenu : MonoBehaviour
     public Image skinPreview; // An Image component in the UI to show the fish
     public Sprite[] skinSprites; // The same list of sprites as the fish
     private int currentSkinIndex = 0;
+
+    [Header("UI References")]
+    public TextMeshProUGUI highScoreText; // For high score box
+
     public void PlayGame()
     {
         SceneManager.LoadSceneAsync(1);
@@ -42,6 +48,17 @@ public class MainMenu : MonoBehaviour
         // Load whatever skin they had last time
         currentSkinIndex = PlayerPrefs.GetInt("SelectedSkin", 0);
         UpdatePreview();
+
+        // Update high score when menu launches
+        UpdateHighScoreDisplay();
+    }
+    void UpdateHighScoreDisplay()
+    {
+        if (highScoreText != null)
+        {
+            int savedHighScore = PlayerPrefs.GetInt("HighScore", 0);
+            highScoreText.text = "Highest Score: " + savedHighScore.ToString();
+        }
     }
 
 
@@ -50,14 +67,17 @@ public class MainMenu : MonoBehaviour
     {
         // Sets the high score back to 0
         PlayerPrefs.SetInt("HighScore", 0);
+        PlayerPrefs.Save();
 
+        // Immediately apply to text box
+        UpdateHighScoreDisplay();
+
+        // Possible future skin unlock system
         // Also reset the selected skin to default so the player doesn't 
         //PlayerPrefs.SetInt("SelectedSkin", 0);
 
-        PlayerPrefs.Save();
-
-        // Optional: Reload the scene to update the UI buttons immediately
-        UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
+        // Reload the scene to update the UI buttons immediately
+        //UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
     }
 
     public void NextSkin()

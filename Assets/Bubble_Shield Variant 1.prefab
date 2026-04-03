@@ -139,6 +139,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4391275660291623673, guid: 0a06f2f22ac9b074d9ea844cb7e1eb55, type: 3}
+      propertyPath: m_GravityScale
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4391275660291623673, guid: 0a06f2f22ac9b074d9ea844cb7e1eb55, type: 3}
+      propertyPath: m_LinearDamping
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5513304108471446539, guid: 0a06f2f22ac9b074d9ea844cb7e1eb55, type: 3}
       propertyPath: type
       value: 2
