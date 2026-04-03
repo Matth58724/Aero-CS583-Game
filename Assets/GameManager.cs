@@ -4,6 +4,13 @@ using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
+
+    [Header("Audio")]
+    public AudioSource sfxSource;
+    public AudioClip lifeDownSound;
+    //public AudioClip lifeUpSound;
+
+
     public static GameManager Instance;
 
     public TextMeshProUGUI scoreText;
@@ -45,6 +52,17 @@ public class GameManager : MonoBehaviour
     // Handles Life changes (Red bubbles or 3 misses)
     public void ChangeLives(int amount)
     {
+
+        // Play sound effects based on life change
+        if (amount < 0 && sfxSource != null && lifeDownSound != null)
+        {
+            sfxSource.PlayOneShot(lifeDownSound);
+        }
+        //else if (amount > 0 && sfxSource != null && lifeUpSound != null)
+        //{
+        //sfxSource.PlayOneShot(lifeUpSound);
+        //}
+
         lives += amount;
         lives = Mathf.Clamp(lives, 0, lifeIcons.Length);
         UpdateLifeUI(lives);

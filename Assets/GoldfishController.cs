@@ -35,6 +35,8 @@ public class GoldfishController : MonoBehaviour
     public FishSkinData[] skinList; // Different skins
 
 
+
+
     void Awake()
     {
         // Make sure we have the renderer

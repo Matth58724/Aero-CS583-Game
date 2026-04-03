@@ -163,6 +163,10 @@ PrefabInstance:
       propertyPath: scoreValue
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5513304108471446539, guid: 0a06f2f22ac9b074d9ea844cb7e1eb55, type: 3}
+      propertyPath: collectSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 258debdf41057594e88aca3f9d889561, type: 3}
     - target: {fileID: 6927042414096875657, guid: 0a06f2f22ac9b074d9ea844cb7e1eb55, type: 3}
       propertyPath: m_IsActive
       value: 0
